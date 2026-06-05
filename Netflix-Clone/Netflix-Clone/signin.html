@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Sign In</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background: url("./Assets/Signinbg.jpg") center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .overlay{
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .signin-container{
+            position: relative;
+            z-index: 1;
+            width: 380px;
+            background-color: rgba(0,0,0,0.75);
+            padding: 50px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .signin-container h1{
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .input-box{
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .input-box input{
+            width: 100%;
+            padding: 16px;
+            border: none;
+            outline: none;
+            border-radius: 4px;
+            background-color: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .input-box input::placeholder{
+            color: lightgray;
+        }
+
+        .signin-btn{
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 4px;
+            background-color: red;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .signin-btn:hover{
+            background-color: rgb(200,0,0);
+        }
+
+        .extra{
+            margin-top: 20px;
+            color: lightgray;
+            font-size: 0.9rem;
+        }
+
+        .extra a{
+            color: white;
+            text-decoration: none;
+        }
+
+        .extra a:hover{
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="signin-container">
+
+        <h1>Sign In</h1>
+
+        <div class="input-box">
+            <input type="email" placeholder="Email or phone number">
+        </div>
+
+        <div class="input-box">
+            <input type="password" placeholder="Password">
+        </div>
+
+        <a href="index.html">
+    <button class="signin-btn">Sign In</button>
+</a>
+
+        <div class="extra">
+            <p>New to Netflix? <a href="#">Sign up now.</a></p>
+        </div>
+
+    </div>
+
+</body>
+</html>

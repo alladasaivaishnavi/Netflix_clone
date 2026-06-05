@@ -1,0 +1,574 @@
+/* ============================================================
+   BASE STYLES  (mobile-first, applied to all screen sizes)
+   ============================================================ */
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: rgba(0, 0, 0, 0.95);
+    color: white;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    border-bottom: 4px solid red;
+    position: relative;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    transform: scale(1.4);
+}
+
+.tint {
+    background-color: rgba(0, 0, 0, 0.45);
+    background-image: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.8) 0,
+        rgba(0, 0, 0, 0) 60%,
+        rgba(0, 0, 0, 0.8) 100%
+    );
+    position: absolute;
+    inset: 0;
+}
+
+/* ---------- Nav ---------- */
+.nav {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100vw - 32px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    width: 90px;
+    height: 90px;
+    margin-top: 70px;
+}
+
+.sign-in {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.lang {
+    border: 1px solid lightgray;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background-color: rgba(92, 91, 91, 0.478);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lang:hover {
+    cursor: pointer;
+    transform: scale(1.03);
+}
+
+.sign-in-btn {
+    border: 1px solid lightgray;
+    padding: 8px 18px;
+    border-radius: 6px;
+    background-color: red;
+    color: white;
+}
+
+.sign-in-btn:hover {
+    cursor: pointer;
+    transform: scale(1.03);
+}
+
+/* ---------- Hero Content ---------- */
+.content {
+    position: absolute;
+    width: min(90vw, 800px);
+    color: white;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.title {
+    font-size: clamp(1.6rem, 5vw, 3.5rem);
+    text-align: center;
+}
+
+.sub-title {
+    font-size: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.desc {
+    font-size: clamp(0.85rem, 1.5vw, 1.125rem);
+}
+
+.content-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.email-input {
+    width: min(90vw, 320px);
+    border: 1px solid lightgray;
+    padding: 14px;
+    background-color: rgba(92, 91, 91, 0.478);
+    color: white;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.started-btn {
+    width: 160px;
+    border: 1px solid rgb(239, 2, 2);
+    display: flex;
+    padding: 10px 16px;
+    align-items: center;
+    background-color: red;
+    color: white;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    gap: 10px;
+    justify-content: center;
+}
+
+.started-btn:hover {
+    cursor: pointer;
+    transform: scale(1.03);
+}
+
+.arrow {
+    padding-top: 6px;
+}
+
+/* ---------- Movies / Slider ---------- */
+.movies {
+    margin: 20px;
+    color: white;
+}
+
+.trends {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    margin-left: 20px;
+}
+
+.slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.image-container {
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    flex-grow: 1;
+    margin: 0 10px;
+}
+
+.movie-pics {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 12px;
+    scroll-snap-type: x mandatory;
+    padding: 10px 0;
+    scrollbar-width: none;
+}
+
+.movie-pics::-webkit-scrollbar {
+    display: none;
+}
+
+.card {
+    position: relative;
+    min-width: 100px;
+    height: 180px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    scroll-snap-align: start;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card:hover {
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+.number {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    font-size: 60px;
+    font-weight: bold;
+    color: black;
+    text-shadow: 4px 4px 12px rgba(151, 90, 187, 0.748);
+}
+
+.scroll-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    color: white;
+    background-color: rgba(98, 95, 95, 0.838);
+    padding: 20px 6px;
+    border-radius: 36%;
+    z-index: 2;
+    user-select: none;
+    pointer-events: none;
+}
+
+.scroll-button.left { left: 0; }
+.scroll-button.right { right: 0; }
+
+/* ---------- Info Boxes (shared) ---------- */
+.box-info {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin: 20px 16px;
+    justify-content: center;
+    flex-direction: column;
+}
+
+/* All four box variants share the same style */
+.box-info-1,
+.box-info-2,
+.box-info-3,
+.box-info-4 {
+    width: min(calc(100vw - 40px), 100%);
+    height: auto;
+    min-height: 200px;
+    background: linear-gradient(90deg, #141e30 0%, #2c0d28 100%);
+    border-radius: 12px;
+    padding: 24px 20px;
+    box-sizing: border-box;
+}
+
+.box-info-1:hover,
+.box-info-2:hover,
+.box-info-3:hover,
+.box-info-4:hover {
+    cursor: pointer;
+    transform: scale(1.03);
+    z-index: 10;
+}
+
+/* ---------- FAQ / Q blocks (shared) ---------- */
+/* ---------- FAQ / Q blocks ---------- */
+.q1, .q2, .q3, .q4, .q5, .q6 {
+    width: calc(100% - 32px);
+    background-color: rgba(67, 64, 64, 0.312);
+    border: 1px solid lightgray;
+    margin: 10px 16px;
+    padding: 16px 20px;
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+/* hover effect */
+.q1:hover, .q2:hover, .q3:hover,
+.q4:hover, .q5:hover, .q6:hover {
+    transform: scale(1.03);
+    background-color: rgba(81, 77, 77, 0.456);
+    cursor: pointer;
+}
+
+/* answer hidden initially */
+.answer{
+    display: none;
+    color: lightgray;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+/* show answer on hover */
+.q1:hover .answer,
+.q2:hover .answer,
+.q3:hover .answer,
+.q4:hover .answer,
+.q5:hover .answer,
+.q6:hover .answer{
+    display: block;
+}
+
+/* question + answer layout */
+.faq-text{
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Ready / Bottom CTA ---------- */
+.ready {
+    text-align: center;
+    margin-top: 60px;
+    padding: 0 16px;
+}
+
+.email-input1 {
+    width: min(90vw, 440px);
+    border: 1px solid lightgray;
+    padding: 14px;
+    background-color: rgba(92, 91, 91, 0.478);
+    color: white;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* ---------- Footer ---------- */
+.last-section {
+    color: white;
+    height: auto;
+    min-height: 200px;
+    margin: 20px 16px;
+    padding-bottom: 20px;
+}
+
+.last1-section {
+    padding-bottom: 40px;
+}
+
+.rows {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.first-row,
+.second-row,
+.third-row,
+.fourth-row {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 120px;
+}
+
+.lang-1 {
+    border: 1px solid lightgray;
+    margin: 12px 0;
+    padding: 8px 20px;
+    border-radius: 6px;
+    background-color: rgb(0, 0, 0);
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.last-line {
+    font-size: small;
+}
+
+
+/* ============================================================
+   MEDIUM SCREENS  (tablets: 728px – 989px)
+   Only overrides that differ from base
+   ============================================================ */
+@media (min-width: 728px) and (max-width: 989px) {
+
+    .hero-img {
+        transform: scale(1.6);
+    }
+
+    .nav {
+        width: calc(100vw - 60px);
+    }
+
+    .logo {
+        width: 110px;
+        height: 110px;
+        margin-top: 80px;
+    }
+
+    .lang {
+        padding: 8px 24px;
+    }
+
+    .sign-in-btn {
+        padding: 8px 22px;
+    }
+
+    .content-btn {
+        flex-direction: row;
+    }
+
+    .card {
+        min-width: 130px;
+        height: 220px;
+    }
+
+    .image-container {
+        margin: 0 30px;
+    }
+
+    .scroll-button {
+        padding: 46px 10px;
+    }
+
+    .box-info {
+        flex-direction: column;
+        margin: 20px;
+    }
+
+    .box-info-1,
+    .box-info-2,
+    .box-info-3,
+    .box-info-4 {
+        width: calc(100vw - 100px);
+        min-height: 210px;
+        padding: 24px 20px;
+    }
+
+    .q1, .q2, .q3, .q4, .q5, .q6 {
+        margin: 10px 40px;
+        padding: 20px 32px;
+        font-size: 1.25rem;
+        width: calc(100% - 80px);
+    }
+
+    .email-input1 {
+        width: min(80vw, 440px);
+    }
+
+    .last-section {
+        margin: 20px 40px;
+    }
+
+    .rows {
+        gap: 60px;
+    }
+
+    .trends {
+        margin-left: 30px;
+    }
+}
+
+
+/* ============================================================
+   LARGE SCREENS  (desktops: 990px+)
+   Only overrides that differ from base
+   ============================================================ */
+@media (min-width: 990px) {
+
+    .hero-img {
+        transform: scale(1.4);
+    }
+
+    .nav {
+        width: calc(100vw - 80px);
+    }
+
+    .logo {
+        width: 140px;
+        height: 140px;
+        margin-top: 120px;
+    }
+
+    .lang {
+        padding: 12px 32px;
+    }
+
+    .sign-in-btn {
+        padding: 12px 30px;
+    }
+
+    .content-btn {
+        flex-direction: row;
+    }
+
+    .started-btn {
+        width: 180px;
+        font-size: 1.25rem;
+        padding: 12px 16px;
+    }
+
+    .card {
+        min-width: 180px;
+        height: 270px;
+    }
+
+    .number {
+        font-size: 70px;
+    }
+
+    .scroll-button {
+        font-size: 30px;
+        padding: 60px 10px;
+    }
+
+    .image-container {
+        margin: 0 40px;
+    }
+
+    .box-info {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 40px;
+        margin: 20px 40px;
+    }
+
+    .box-info-1,
+    .box-info-2,
+    .box-info-3,
+    .box-info-4 {
+        width: 260px;
+        height: 300px;
+        padding: 10px 14px;
+    }
+
+    .q1, .q2, .q3, .q4, .q5, .q6 {
+        margin: 10px 60px;
+        padding: 20px 40px;
+        font-size: 1.5rem;
+        width: calc(100% - 120px);
+    }
+
+    .last-section {
+        margin: 20px 80px;
+    }
+
+    .rows {
+        flex-wrap: nowrap;
+        gap: 40px;
+    }
+
+    .trends {
+        font-size: 1.5rem;
+        margin-left: 40px;
+    }
+}
